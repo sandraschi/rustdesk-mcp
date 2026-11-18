@@ -13,7 +13,7 @@ class Config(BaseSettings):
     """Application configuration."""
 
     # Server configuration
-    host: str = Field("0.0.0.0", validation_alias="HOST")
+    host: str = Field("127.0.0.1", validation_alias="HOST")
     port: int = Field(10805, validation_alias="PORT")
     log_level: str = Field("INFO", validation_alias="LOG_LEVEL")
 

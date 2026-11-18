@@ -1153,7 +1153,8 @@ def main():
         logger.info("Starting Remote Desktop Web Bridge on port %s...", port)
         import uvicorn
 
-        uvicorn.run(web_app, host="0.0.0.0", port=port)
+        host = os.getenv("HOST") or os.getenv("MCP_HOST") or "127.0.0.1"
+        uvicorn.run(web_app, host=host, port=port)
     else:
         asyncio.run(init_for_stdio())
         run_server(mcp, server_name="rustdesk-mcp")
